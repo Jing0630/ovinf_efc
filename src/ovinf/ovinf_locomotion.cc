@@ -20,6 +20,7 @@ LocomotionPolicy::LocomotionPolicy(const YAML::Node &config)
   cycle_time_ = config["cycle_time"].as<float>();
   phase_offset_left_ = config["phase_offset_left"].as<float>();
   phase_offset_right_ = config["phase_offset_right"].as<float>();
+  stand_threshold_ = config["stand_threshold"].as<float>();
 
   single_obs_size_ = config["single_obs_size"].as<size_t>();
   obs_buffer_size_ = config["obs_buffer_size"].as<size_t>();
