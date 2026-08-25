@@ -10,6 +10,8 @@
 #include "ovinf_locomotion.h"
 #include "ovinf_perceptive.h"
 #include "ovinf_rnn.h"
+#include "ovinf_amp.h"
+#include "ovinf_amp_buffer.h"
 
 namespace ovinf {
 
@@ -23,6 +25,10 @@ class PolicyFactory {
       return std::make_shared<HumanoidPolicy>(config);
     } else if (policy_type == "HumanoidStand") {
       return std::make_shared<HumanoidStandPolicy>(config);
+    } else if (policy_type == "Amp") {
+      return std::make_shared<AmpPolicy>(config);
+    } else if (policy_type == "Amp_buffer") {
+      return std::make_shared<AmpBufferPolicy>(config);
     } else if (policy_type == "Epsilon") {
       return std::make_shared<EpsilonPolicy>(config);
     } else if (policy_type == "Perceptive") {
